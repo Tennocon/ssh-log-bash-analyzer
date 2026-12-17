@@ -1,0 +1,2 @@
+*.log
+!data/sample_auth.log

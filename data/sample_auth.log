@@ -1,0 +1,7 @@
+Dec 17 08:12:01 server Failed password for root from 192.0.2.45
+Dec 17 08:12:03 server Failed password for admin from 192.0.2.45
+Dec 17 08:12:05 server Accepted password for alice from 203.0.113.8
+Dec 17 08:12:07 server Failed password for root from 198.51.100.12
+Dec 17 08:12:10 server Failed password for test from 192.0.2.45
+Dec 17 08:12:15 server Accepted password for bob from 203.0.113.9
+Dec 17 08:12:18 server Failed password for root from 198.51.100.12
