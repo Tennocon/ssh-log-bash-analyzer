@@ -23,10 +23,16 @@ echo "Total failed logins   : $FAILED_COUNT"
 echo "Total accepted logins : $ACCEPTED_COUNT"
 echo "----------------------------------------"
 
+# 動態尋找 "from" 後一格作為 IP（自動兼容 invalid user 格式）
 echo "[!] Top Failed Source IPs:"
-grep "Failed password" "$LOG_FILE" | awk '{print $10}' | sort | uniq -c | sort -nr
+grep "Failed password" "$LOG_FILE" \
+    | awk '{for(i=1;i<=NF;i++) if($i=="from") print $(i+1)}' \
+    | sort | uniq -c | sort -nr
 echo ""
 
+# 動態尋找 "from" 前一格作為用戶名（自動兼容 invalid user 格式）
 echo "[*] Top Targeted Usernames:"
-grep "Failed password" "$LOG_FILE" | awk '{print $8}' | sort | uniq -c | sort -nr
+grep "Failed password" "$LOG_FILE" \
+    | awk '{for(i=1;i<=NF;i++) if($i=="from") print $(i-1)}' \
+    | sort | uniq -c | sort -nr
 echo "========================================"
